@@ -3,6 +3,7 @@ import { ThermalStrip } from "./thermal.js";
 import { PressureGauge } from "./pressure.js";
 import { Pendulum } from "./pendulum.js";
 import { CuckooWeight } from "./cuckoo.js";
+import { levelEffect } from "./level-effects.js";
 
 export class Gameplay {
   constructor(game,levelId=1){
@@ -29,6 +30,7 @@ export class Gameplay {
   }
   render(context){
     context.fillStyle="#254C36";context.fillRect(0,0,960,640);context.fillStyle="#8A5A38";
+    levelEffect(context,this.level.id,this.game.time || performance.now()/1000);
     this.strips.forEach((s,i)=>{const x=260+i*95,y=310-(i%2)*25;s.render(context,x,y);context.fillStyle=i===this.selected?"#EF914B":"#D3AD69";context.beginPath();context.arc(x,y,5,0,Math.PI*2);context.fill();context.fillStyle="#E9D8B5";context.font="16px Georgia";context.fillText(`${Math.round(s.temperature)}°`,x-15,y+55);});
     this.pendulums.forEach(p=>p.render(context));this.weights.forEach(w=>w.render(context));this.pressure.render(context,850,110);
   }
