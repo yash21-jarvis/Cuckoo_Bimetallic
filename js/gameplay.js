@@ -24,7 +24,7 @@ export class Gameplay {
   }
   update(delta){
     const heat=this.heating?1:0,cool=this.cooling?1:0;
-    this.strips.forEach(s=>{s.temperature+=heat*12*delta;s.temperature-=cool*15*delta;s.update(delta,0)});
+    this.strips.forEach((s,i)=>{s.temperature+=heat*12*delta;s.temperature-=cool*15*delta;if(this.level.id===4)s.temperature+=Math.sin(performance.now()/900+i)*.08*delta;s.update(delta,0)});
     this.pendulums.forEach(p=>p.update(delta));this.weights.forEach(w=>w.update(delta));
     this.pressure.update(delta,heat,cool);this.completed=this.latches.every(l=>l.active);
   }
