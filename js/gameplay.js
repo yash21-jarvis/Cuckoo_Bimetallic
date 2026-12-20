@@ -15,6 +15,7 @@ export class Gameplay {
   }
   enter(){
     this.game.interfaceLayer.innerHTML=`<section class="hud"><div class="hud-row"><div class="hud-panel">LEVEL ${this.level.id}<strong>${this.level.title}</strong></div><div class="hud-panel">Objective<strong>Activate ${this.strips.length} latches</strong></div><div class="hud-panel">Pressure<strong class="pressure-read">18%</strong></div></div><div class="hud-row bottom-controls"><button class="wood-button" data-act="heat">HEAT</button><button class="wood-button" data-act="cool">COOL</button><button class="wood-button" data-act="latch">ACTIVATE LATCH</button></div></section>`;
+    if(this.level.id===5)this.game.interfaceLayer.insertAdjacentHTML("beforeend",'<div class="hud-panel" style="position:absolute;left:40%;top:8%">THE GREAT CUCKOO CLOCK</div>');
     this.game.interfaceLayer.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>this.action(b.dataset.act)));
   }
   action(action){
