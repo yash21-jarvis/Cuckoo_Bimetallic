@@ -1,6 +1,7 @@
 import { Game } from "./game.js";
 import { WoodlandBackground } from "./background.js";
 import { MainMenu } from "./menu.js";
+import { Gameplay } from "./gameplay.js";
 
 const canvas = document.querySelector("#game-canvas");
 const interfaceLayer = document.querySelector("#interface-layer");
@@ -20,11 +21,12 @@ game.states.add("menu", {
     background.render(context);
   }
 });
+let gameplay;
 game.states.add("playing", {
-  enter(){interfaceLayer.innerHTML='<section class="hud"><div class="hud-row"><div class="hud-panel">Level <strong>1 · The Sleeping Workshop</strong></div><div class="hud-panel">Pressure <strong id="pressure">18%</strong></div></div><div class="bottom-controls"><div class="hud-panel">Controls <strong>A/D Move · W/S Select · Space Activate · E Heat/Cool · Q Mode · ESC Pause · R Restart</strong></div></div></section>';},
-  exit(){interfaceLayer.innerHTML="";},
-  update(delta){background.update(delta);},
-  render(context){background.render(context);}
+  enter(){gameplay=new Gameplay(game,1);gameplay.enter();},
+  exit(){gameplay?.destroy();},
+  update(delta){gameplay?.update(delta);},
+  render(context){gameplay?.render(context);}
 });
 game.states.enter("menu");
 game.start();
