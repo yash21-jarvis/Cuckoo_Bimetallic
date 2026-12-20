@@ -4,6 +4,7 @@ import { PressureGauge } from "./pressure.js";
 import { Pendulum } from "./pendulum.js";
 import { CuckooWeight } from "./cuckoo.js";
 import { levelEffect } from "./level-effects.js";
+import { botanicalHud } from "./interface.js";
 
 export class Gameplay {
   constructor(game,levelId=1){
@@ -14,7 +15,7 @@ export class Gameplay {
     this.latches=this.strips.map((s,i)=>({active:false,temp:this.level.latches[i].targetTemp,angle:this.level.latches[i].targetAngle}));
   }
   enter(){
-    this.game.interfaceLayer.innerHTML=`<section class="hud"><div class="hud-row"><div class="hud-panel">LEVEL ${this.level.id}<strong>${this.level.title}</strong></div><div class="hud-panel">Objective<strong>Activate ${this.strips.length} latches</strong></div><div class="hud-panel">Pressure<strong class="pressure-read">18%</strong></div></div><div class="hud-row bottom-controls"><button class="wood-button" data-act="heat">HEAT</button><button class="wood-button" data-act="cool">COOL</button><button class="wood-button" data-act="latch">ACTIVATE LATCH</button></div></section>`;
+    this.game.interfaceLayer.innerHTML=botanicalHud(this.level,this.selected,this.strips[this.selected],this.pressure);
     if(this.level.id===5)this.game.interfaceLayer.insertAdjacentHTML("beforeend",'<div class="hud-panel" style="position:absolute;left:40%;top:8%">THE GREAT CUCKOO CLOCK</div>');
     this.game.interfaceLayer.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>this.action(b.dataset.act)));
   }
@@ -22,6 +23,8 @@ export class Gameplay {
     if(action==="heat")this.heating=!this.heating;
     if(action==="cool")this.cooling=!this.cooling;
     if(action==="latch"){const s=this.strips[this.selected];const l=this.latches[this.selected];if(Math.abs(s.temperature-l.temp)<=4&&Math.abs(s.angle-l.angle)<=5)l.active=true;}
+    if(action==="hint")this.game.interfaceLayer.querySelector(".hud").insertAdjacentHTML("beforeend",`<div class="hud-panel">${this.level.hints[0]}</div>`);
+    if(action==="restart"){this.strips.forEach((s,i)=>{s.temperature=20});this.latches.forEach(l=>l.active=false);}
   }
   update(delta){
     const heat=this.heating?1:0,cool=this.cooling?1:0;
