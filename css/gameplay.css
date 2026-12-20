@@ -3,5 +3,6 @@
 .hud-panel { min-width:150px; padding:8px 12px; pointer-events:auto; background:rgba(138,90,56,.94); border:2px solid var(--antique-gold); border-radius:8px; color:var(--parchment); font-family:var(--font-display); }
 .hud-panel strong { display:block; color:var(--antique-gold); }
 .bottom-controls { display:flex; gap:8px; align-items:end; pointer-events:auto; }
+.bottom-controls .source-active { background:linear-gradient(#ef914b,#b76d43)!important; box-shadow:0 0 14px rgba(239,145,75,.75),0 5px 0 #172E26!important; }
 .selected-strip { text-align:center; flex:1; }
 

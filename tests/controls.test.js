@@ -15,7 +15,7 @@ test("keyboard controls dispatch documented gameplay actions",()=>{
   listeners.get("keydown")({code:"KeyE",preventDefault(){}});
   listeners.get("keydown")({code:"KeyQ",preventDefault(){}});
   listeners.get("keydown")({code:"KeyR",preventDefault(){}});
-  assert.deepEqual(actions,["left","right","up","down","activate","source","mode","restart"]);
+  assert.deepEqual(actions,["left","right","up","down","activate","heat","cool","restart"]);
   controls.destroy();
   delete globalThis.window;
 });

@@ -19,6 +19,7 @@ export class Gameplay {
     this.game.interfaceLayer.innerHTML=botanicalHud(this.level,this.selected,this.strips[this.selected],this.pressure);
     if(this.level.id===5)this.game.interfaceLayer.insertAdjacentHTML("beforeend",'<div class="hud-panel" style="position:absolute;left:40%;top:8%">THE GREAT CUCKOO CLOCK</div>');
     this.game.interfaceLayer.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>this.action(b.dataset.act)));
+    this.updateSourceButtons();
     this.controls=new Controls(action=>this.controlAction(action));
     this.pointerDown=this.pointerDown.bind(this);
     this.game.canvas.addEventListener("pointerdown",this.pointerDown);
@@ -30,8 +31,8 @@ export class Gameplay {
     else if(action==="up")this.select(this.selected-1);
     else if(action==="down")this.select(this.selected+1);
     else if(action==="activate")this.action("latch");
-    else if(action==="source")this.action("heat");
-    else if(action==="mode")this.action("cool");
+    else if(action==="heat")this.action("heat");
+    else if(action==="cool")this.action("cool");
     else if(action==="restart")this.action("restart");
   }
   select(index){
@@ -58,12 +59,33 @@ export class Gameplay {
     if(bend)bend.textContent=`${this.selected+1} · bend ${strip.angle.toFixed(1)}°`;
   }
   action(action){
-    if(action==="heat")this.heating=!this.heating;
-    if(action==="cool")this.cooling=!this.cooling;
+    if(action==="heat"){
+      this.heating=!this.heating;
+      if(this.heating)this.cooling=false;
+    }
+    if(action==="cool"){
+      this.cooling=!this.cooling;
+      if(this.cooling)this.heating=false;
+    }
     if(action==="latch"){const s=this.strips[this.selected];const l=this.latches[this.selected];if(Math.abs(s.temperature-l.temp)<=4&&Math.abs(s.angle-l.angle)<=5){l.active=true;if(this.latches.every(v=>v.active)&&!this.completionSent){this.completionSent=true;setTimeout(()=>this.game.states.enter("levelComplete"),250);}}else{this.pressure.value=Math.min(100,this.pressure.value+2);}}
     if(action==="hint")this.game.interfaceLayer.querySelector(".hud").insertAdjacentHTML("beforeend",`<div class="hud-panel">${this.level.hints[0]}</div>`);
     if(action==="restart"){this.strips.forEach(s=>{s.temperature=20;s.update(0,0)});this.latches.forEach(l=>l.active=false);this.pressure.value=18;this.heating=false;this.cooling=false;this.completed=false;this.completionSent=false;}
+    this.updateSourceButtons();
     this.refreshHud();
+  }
+  updateSourceButtons(){
+    const heatButton=this.game.interfaceLayer.querySelector('[data-act="heat"]');
+    const coolButton=this.game.interfaceLayer.querySelector('[data-act="cool"]');
+    if(heatButton){
+      heatButton.classList.toggle("source-active",this.heating);
+      heatButton.setAttribute("aria-pressed",String(this.heating));
+      heatButton.textContent=this.heating?"HEAT ON":"HEAT";
+    }
+    if(coolButton){
+      coolButton.classList.toggle("source-active",this.cooling);
+      coolButton.setAttribute("aria-pressed",String(this.cooling));
+      coolButton.textContent=this.cooling?"COOL ON":"COOL";
+    }
   }
   update(delta){
     if(this.paused)return;
