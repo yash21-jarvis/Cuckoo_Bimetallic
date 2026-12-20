@@ -1,0 +1,16 @@
+:root {
+  --forest-green:#254C36; --deep-woodland:#172E26; --moss-green:#78945A;
+  --warm-wood:#8A5A38; --antique-gold:#D3AD69; --copper:#B76D43;
+  --ember-orange:#EF914B; --cooling-blue:#74C9E5; --parchment:#E9D8B5;
+  --danger-red:#C94E43;
+  --font-display:"IM Fell English SC", "Cinzel", Georgia, serif;
+  --font-body:"Cormorant Garamond", Georgia, serif;
+}
+* { box-sizing:border-box; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; background:var(--deep-woodland); }
+body { font-family:var(--font-body); color:var(--parchment); }
+#app { position:relative; width:100%; height:100%; }
+#game-canvas { width:100%; height:100%; display:block; touch-action:none; }
+#interface-layer { position:absolute; inset:0; pointer-events:none; }
+#interface-layer button { pointer-events:auto; }
+

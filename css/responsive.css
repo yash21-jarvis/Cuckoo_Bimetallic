@@ -1,0 +1,10 @@
+@media (max-width:700px) {
+  .main-panel { padding:20px 16px; }
+  .main-panel h1 { font-size:34px; }
+  .wood-button { min-height:52px; }
+  .hud-row { gap:5px; }
+  .hud-panel { min-width:0; font-size:12px; padding:6px; }
+}
+html, body { overscroll-behavior:none; touch-action:none; }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; } }
+
