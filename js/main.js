@@ -2,6 +2,7 @@ import { Game } from "./game.js";
 import { WoodlandBackground } from "./background.js";
 import { MainMenu } from "./menu.js";
 import { Gameplay } from "./gameplay.js";
+import { showEndScreen } from "./screens.js";
 
 const canvas = document.querySelector("#game-canvas");
 const interfaceLayer = document.querySelector("#interface-layer");
@@ -42,5 +43,7 @@ for(let id=2;id<=5;id++){
   });
 }
 window.addEventListener("keydown",event=>{if(event.code==="Escape"&&["playing","level2","level3","level4","level5"].includes(game.states.currentName))game.states.enter("paused");});
+game.states.add("levelComplete",{enter(){showEndScreen(interfaceLayer,{victory:true,level:1,score:1250,stars:3});interfaceLayer.querySelector('[data-end="again"]').onclick=()=>game.states.enter("playing");interfaceLayer.querySelector('[data-end="menu"]').onclick=()=>game.states.enter("menu");}});
+game.states.add("gameOver",{enter(){showEndScreen(interfaceLayer,{victory:false,reason:"Pressure exceeded the redline.",score:400,stars:0});interfaceLayer.querySelector('[data-end="again"]').onclick=()=>game.states.enter("playing");interfaceLayer.querySelector('[data-end="menu"]').onclick=()=>game.states.enter("menu");}});
 game.states.enter("menu");
 game.start();
