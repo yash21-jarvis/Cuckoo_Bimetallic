@@ -8,7 +8,7 @@ import { botanicalHud } from "./interface.js";
 
 export class Gameplay {
   constructor(game,levelId=1){
-    this.game=game;this.level=getLevel(levelId);this.selected=0;this.heating=false;this.cooling=false;this.completed=false;
+    this.game=game;this.level=getLevel(levelId);this.selected=0;this.heating=false;this.cooling=false;this.completed=false;this.paused=false;
     this.strips=this.level.strips.map(s=>new ThermalStrip(s));this.pressure=new PressureGauge(this.level.redline);
     this.pendulums=this.level.id>1?[new Pendulum(480,220,.9+this.level.id*.08)]:[];
     this.weights=this.level.id>1?[new CuckooWeight([{x:120,y:500},{x:840,y:500}],25+this.level.id*3)]:[];
@@ -27,6 +27,7 @@ export class Gameplay {
     if(action==="restart"){this.strips.forEach((s,i)=>{s.temperature=20});this.latches.forEach(l=>l.active=false);}
   }
   update(delta){
+    if(this.paused)return;
     const heat=this.heating?1:0,cool=this.cooling?1:0;
     this.strips.forEach((s,i)=>{s.temperature+=heat*12*delta;s.temperature-=cool*15*delta;if(this.level.id===4)s.temperature+=Math.sin(performance.now()/900+i)*.08*delta;s.update(delta,0)});
     this.pendulums.forEach(p=>p.update(delta));this.weights.forEach(w=>w.update(delta));

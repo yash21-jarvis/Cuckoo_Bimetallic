@@ -28,6 +28,10 @@ game.states.add("playing", {
   update(delta){gameplay?.update(delta);},
   render(context){gameplay?.render(context);}
 });
+game.states.add("paused",{
+  enter(){if(gameplay)gameplay.paused=true;interfaceLayer.innerHTML='<section class="menu-screen"><div class="wood-panel main-panel screen-arrive"><h2>PAUSED</h2><nav class="menu-actions"><button class="wood-button" id="resume">RESUME</button><button class="wood-button" id="restart">RESTART LEVEL</button><button class="wood-button" id="menu">MAIN MENU</button></nav></div></section>';interfaceLayer.querySelector("#resume").onclick=()=>game.states.enter("playing");interfaceLayer.querySelector("#restart").onclick=()=>game.states.enter("playing");interfaceLayer.querySelector("#menu").onclick=()=>game.states.enter("menu");},
+  exit(){if(gameplay)gameplay.paused=false;interfaceLayer.innerHTML="";}
+});
 for(let id=2;id<=5;id++){
   let board;
   game.states.add(`level${id}`,{
@@ -37,5 +41,6 @@ for(let id=2;id<=5;id++){
     render(context){board?.render(context);}
   });
 }
+window.addEventListener("keydown",event=>{if(event.code==="Escape"&&["playing","level2","level3","level4","level5"].includes(game.states.currentName))game.states.enter("paused");});
 game.states.enter("menu");
 game.start();

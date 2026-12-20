@@ -4,6 +4,7 @@ export class StateManager {
   enter(name) {
     if (this.current?.exit) this.current.exit();
     this.current = this.states.get(name);
+    this.currentName = name;
     if (!this.current) throw new RangeError(`Unknown state: ${name}`);
     if (this.current.enter) this.current.enter();
   }
