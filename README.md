@@ -37,7 +37,7 @@ Windows users can use `py -m http.server 8000`.
 **English**
 1. Open the game and choose **START ADVENTURE** (or choose a level in Level Select).
 2. Select a bimetallic strip with W/S or A/D, or click/tap near a strip.
-3. Press **E** to turn heat on/off, or press **Q** to turn cooling on/off. The HEAT and COOL buttons can also be held? (tap repeatedly or use keyboard).
+3. Press **E** to toggle heat on/off, or press **Q** to toggle cooling on/off. The HEAT and COOL buttons also toggle their sources.
 4. Watch the selected strip's target temperature and bending angle in the HUD.
 5. When the strip is close to its target, press **Space** or **ACTIVATE LATCH**.
 6. Repeat for every strip. Press **R** to restart, **Escape** to pause, and use HINT if needed.
@@ -45,7 +45,7 @@ Windows users can use `py -m http.server 8000`.
 **தமிழ்**
 1. கேமைத் திறந்து **START ADVENTURE** தேர்வு செய்யவும் அல்லது Level Select-ல் ஒரு நிலையைத் தேர்வு செய்யவும்.
 2. W/S அல்லது A/D விசைகள் அல்லது கம்பியின் அருகில் click/tap செய்து strip தேர்வு செய்யவும்.
-3. வெப்பத்தை தொடங்க/நிறுத்த **E**; cooling தொடங்க/நிறுத்த **Q**. HEAT மற்றும் COOL பட்டன்களையும் பயன்படுத்தலாம்.
+3. வெப்பத்தை toggle செய்ய **E**; cooling toggle செய்ய **Q**. HEAT மற்றும் COOL பட்டன்களையும் பயன்படுத்தலாம்.
 4. HUD-ல் காட்டப்படும் target temperature மற்றும் bending angle-ஐ கவனிக்கவும்.
 5. மதிப்பு இலக்குக்கு அருகில் வரும்போது **Space** அல்லது **ACTIVATE LATCH** அழுத்தவும்.
 6. அனைத்து strip-களுக்கும் இதை repetir செய்யவும். **R** restart; **Escape** pause; தேவைப்பட்டால் HINT பயன்படுத்தவும்.

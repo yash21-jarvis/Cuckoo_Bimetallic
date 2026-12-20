@@ -60,7 +60,7 @@ export class Gameplay {
   action(action){
     if(action==="heat")this.heating=!this.heating;
     if(action==="cool")this.cooling=!this.cooling;
-    if(action==="latch"){const s=this.strips[this.selected];const l=this.latches[this.selected];if(Math.abs(s.temperature-l.temp)<=4&&Math.abs(s.angle-l.angle)<=5){l.active=true;}else{this.pressure.value=Math.min(100,this.pressure.value+2);}}
+    if(action==="latch"){const s=this.strips[this.selected];const l=this.latches[this.selected];if(Math.abs(s.temperature-l.temp)<=4&&Math.abs(s.angle-l.angle)<=5){l.active=true;if(this.latches.every(v=>v.active)&&!this.completionSent){this.completionSent=true;setTimeout(()=>this.game.states.enter("levelComplete"),250);}}else{this.pressure.value=Math.min(100,this.pressure.value+2);}}
     if(action==="hint")this.game.interfaceLayer.querySelector(".hud").insertAdjacentHTML("beforeend",`<div class="hud-panel">${this.level.hints[0]}</div>`);
     if(action==="restart"){this.strips.forEach(s=>{s.temperature=20;s.update(0,0)});this.latches.forEach(l=>l.active=false);this.pressure.value=18;this.heating=false;this.cooling=false;this.completed=false;this.completionSent=false;}
     this.refreshHud();
@@ -68,7 +68,14 @@ export class Gameplay {
   update(delta){
     if(this.paused)return;
     const heat=this.heating?1:0,cool=this.cooling?1:0;
-    this.strips.forEach((s,i)=>{s.temperature+=heat*12*delta;s.temperature-=cool*15*delta;if(this.level.id===4)s.temperature+=Math.sin(performance.now()/900+i)*.08*delta;s.update(delta,0)});
+    this.strips.forEach((s,i)=>{
+      if(i===this.selected){
+        s.temperature+=heat*12*delta;
+        s.temperature-=cool*15*delta;
+      }
+      if(this.level.id===4)s.temperature+=Math.sin(performance.now()/900+i)*.08*delta;
+      s.update(delta,0);
+    });
     this.pendulums.forEach(p=>p.update(delta));this.weights.forEach(w=>w.update(delta));
     this.pressure.update(delta,heat,cool);this.completed=this.latches.every(l=>l.active);
     this.refreshHud();
