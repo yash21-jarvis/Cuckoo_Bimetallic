@@ -28,5 +28,14 @@ game.states.add("playing", {
   update(delta){gameplay?.update(delta);},
   render(context){gameplay?.render(context);}
 });
+for(let id=2;id<=5;id++){
+  let board;
+  game.states.add(`level${id}`,{
+    enter(){board=new Gameplay(game,id);board.enter();},
+    exit(){board?.destroy();},
+    update(delta){board?.update(delta);},
+    render(context){board?.render(context);}
+  });
+}
 game.states.enter("menu");
 game.start();

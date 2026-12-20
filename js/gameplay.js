@@ -9,8 +9,8 @@ export class Gameplay {
     this.game=game;this.level=getLevel(levelId);this.selected=0;this.heating=false;this.cooling=false;this.completed=false;
     this.strips=this.level.strips.map(s=>new ThermalStrip(s));this.pressure=new PressureGauge(this.level.redline);
     this.pendulums=this.level.id>1?[new Pendulum(480,220,.9+this.level.id*.08)]:[];
-    this.latches=this.strips.map((s,i)=>({active:false,temp:s.target,angle:s.angle}));
     this.weights=this.level.id>1?[new CuckooWeight([{x:120,y:500},{x:840,y:500}],25+this.level.id*3)]:[];
+    this.latches=this.strips.map((s,i)=>({active:false,temp:this.level.latches[i].targetTemp,angle:this.level.latches[i].targetAngle}));
   }
   enter(){
     this.game.interfaceLayer.innerHTML=`<section class="hud"><div class="hud-row"><div class="hud-panel">LEVEL ${this.level.id}<strong>${this.level.title}</strong></div><div class="hud-panel">Objective<strong>Activate ${this.strips.length} latches</strong></div><div class="hud-panel">Pressure<strong class="pressure-read">18%</strong></div></div><div class="hud-row bottom-controls"><button class="wood-button" data-act="heat">HEAT</button><button class="wood-button" data-act="cool">COOL</button><button class="wood-button" data-act="latch">ACTIVATE LATCH</button></div></section>`;
@@ -19,7 +19,7 @@ export class Gameplay {
   action(action){
     if(action==="heat")this.heating=!this.heating;
     if(action==="cool")this.cooling=!this.cooling;
-    if(action==="latch"){const s=this.strips[this.selected];const l=this.latches[this.selected];if(Math.abs(s.temperature-s.target)<=4&&Math.abs(s.angle-l.angle)<=5)l.active=true;}
+    if(action==="latch"){const s=this.strips[this.selected];const l=this.latches[this.selected];if(Math.abs(s.temperature-l.temp)<=4&&Math.abs(s.angle-l.angle)<=5)l.active=true;}
   }
   update(delta){
     const heat=this.heating?1:0,cool=this.cooling?1:0;
