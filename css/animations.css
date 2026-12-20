@@ -2,4 +2,7 @@
 @keyframes firefly { 50% { opacity:.25; transform:translate(18px,-12px) } }
 @keyframes leaf-float { 50% { transform:translateY(18px) rotate(12deg) } }
 .screen-arrive { animation:screen-arrive .45s ease-out both; }
+.parchment-panel { background:var(--parchment); color:var(--deep-woodland); border:3px solid var(--antique-gold); border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,.45); }
+.brass-frame { border:3px solid var(--antique-gold); outline:2px solid rgba(183,109,67,.65); }
+.leaf-decoration::before { content:"❧"; color:var(--moss-green); margin-right:.45em; }
 
