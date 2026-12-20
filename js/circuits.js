@@ -1,5 +1,5 @@
 export class CircuitLatch {
-  constructor(requiredTemperature,requiredAngle,tolerance=3){Object.assign(this,{requiredTemperature,requiredAngle,tolerance,active:false,sequenceIndex=0});}
+  constructor(requiredTemperature,requiredAngle,tolerance=3){Object.assign(this,{requiredTemperature,requiredAngle,tolerance,active:false,sequenceIndex:0});}
   check(strip,pending=true){
     if(this.active)return true;
     if(!pending||!strip)return false;
